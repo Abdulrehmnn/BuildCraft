@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+/* Custom Scrollbar — dark track, gold thumb */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0B0E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F59E0B;
+  border-radius: 999px;
+  border: 2px solid #0A0B0E;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FBBF24;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-color: #0A0B0E;
+  display: block;
+  height: 12px;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-color: #0A0B0E;
+  display: block;
+  height: 12px;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #F59E0B #0A0B0E;
+}
+
+
+body {
+  background-color: #0B0F17;
+  color: #ffffff;
+}
+
+/* Custom text selection color — gold brand highlight */
+::selection {
+  background-color: #F59E0B;
+  color: #0A0B0E;
+}
+
+::-moz-selection {
+  background-color: #F59E0B;
+  color: #0A0B0E;
+}
+
+
+/* Hero entrance animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+.delay-100 { animation-delay: 0.10s; }
+.delay-200 { animation-delay: 0.20s; }
+.delay-300 { animation-delay: 0.35s; }
+.delay-400 { animation-delay: 0.50s; }
+.delay-500 { animation-delay: 0.65s; }
+.delay-600 { animation-delay: 0.80s; }
+
+/* WhyChooseUs 3D 2-Sided Icon Flip Box */
+.icon-flip-wrapper {
+  perspective: 600px;
+}
+
+.icon-flip-box {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.icon-face-front,
+.icon-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.icon-face-front {
+  transform: rotateY(0deg);
+}
+
+.icon-face-back {
+  transform: rotateY(180deg);
+}
+
+.group:hover .icon-flip-box {
+  transform: rotateY(180deg);
+}
+
+/* Portfolio grid filter animation */
+@keyframes projectFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-project-fade {
+  animation: projectFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
