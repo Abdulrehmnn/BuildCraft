@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, Loader2 } from "lucide-react";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "";
 
 const info = [
   {
@@ -46,12 +48,15 @@ export default function Contact() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<Partial<FormState>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+    setSubmitError("");
   };
 
   const validate = () => {
@@ -69,38 +74,58 @@ export default function Contact() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    console.log("Contact form submitted:", form);
-    setSubmitted(true);
-    setForm(initialForm);
-    setTimeout(() => setSubmitted(false), 4000);
+    setLoading(true);
+    setSubmitError("");
+
+    try {
+      const res = await fetch(`${API_BASE}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to send message");
+      }
+
+      setSubmitted(true);
+      setForm(initialForm);
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <section id="contact" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-6 sm:px-12">
-        {/* Section Header */}
+    <section id="contact" className="bg-white py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="text-center">
           <p className="mb-3 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-accent flex items-center justify-center gap-2">
             <span>—</span>
             <span>GET IN TOUCH</span>
           </p>
-          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight">
             Contact Us
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-gray-500 leading-relaxed">
+          <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base text-gray-500 leading-relaxed px-2">
             Have a project in mind? We&apos;d love to hear from you and
             we&apos;ll respond within 24 hours.
           </p>
         </div>
 
-        {/* Content Layout */}
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          
-          {/* Left Column: Contact Info */}
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-10 lg:gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 pt-2">
             <h3 className="text-xl font-bold text-slate-900">
               Let&apos;s Start a Conversation
@@ -113,11 +138,9 @@ export default function Contact() {
             <div className="mt-8 flex flex-col gap-6">
               {info.map((item) => (
                 <div key={item.title} className="flex items-start gap-4">
-                  {/* Icon Box */}
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FDF6EA] text-accent">
                     <item.icon size={18} />
                   </div>
-                  {/* Details */}
                   <div className="pt-0.5">
                     <p className="font-bold text-slate-900 text-sm">{item.title}</p>
                     {item.lines.map((line) => (
@@ -131,12 +154,11 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right Column: Contact Form Card */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl bg-[#F8F9FA] p-8 sm:p-10 shadow-sm border border-slate-100/80"
+              className="rounded-2xl bg-[#F8F9FA] p-5 sm:p-8 lg:p-10 shadow-sm border border-slate-100/80"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -217,13 +239,22 @@ export default function Contact() {
                 )}
               </div>
 
-              {/* Submit Button */}
               <button
                 type="submit"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-bold text-white shadow-md shadow-amber-500/15 transition-all hover:bg-amber-600 active:scale-[0.99] cursor-pointer"
+                disabled={loading}
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-bold text-white shadow-md shadow-amber-500/15 transition-all hover:bg-amber-600 active:scale-[0.99] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                <span>Send Message</span>
-                <Send size={16} />
+                {loading ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send size={16} />
+                  </>
+                )}
               </button>
 
               {submitted && (
@@ -232,9 +263,14 @@ export default function Contact() {
                   you within 24 hours.
                 </p>
               )}
+
+              {submitError && (
+                <p className="mt-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-center text-sm font-semibold text-red-600">
+                  {submitError}
+                </p>
+              )}
             </form>
           </div>
-
         </div>
       </div>
     </section>

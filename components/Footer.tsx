@@ -1,7 +1,10 @@
 "use client";
 
+import { useState, FormEvent } from "react";
 import Link from "next/link";
 import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "";
 
 const quickLinks = [
   { name: "Home", href: "/" },
@@ -21,11 +24,41 @@ const services = [
 ];
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
+  const [message, setMessage] = useState("");
+
+  const handleNewsletter = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+
+    setStatus("loading");
+    setMessage("");
+
+    try {
+      const res = await fetch(`${API_BASE}/api/newsletter`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "Subscription failed");
+      }
+
+      setStatus("ok");
+      setMessage(data.message || "Subscribed!");
+      setEmail("");
+    } catch (err) {
+      setStatus("error");
+      setMessage(err instanceof Error ? err.message : "Something went wrong");
+    }
+  };
+
   return (
     <footer className="bg-[#0A0B0E] text-slate-400 border-t border-white/10">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        
-        {/* Column 1: Brand & Socials */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 py-12 sm:py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="flex items-center gap-2.5 font-serif text-xl font-bold">
             <span className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-xs font-sans font-bold text-slate-950 shadow-sm">
@@ -40,7 +73,6 @@ export default function Footer() {
             Building excellence since 1999. Premium construction services for
             residential, commercial, and industrial projects.
           </p>
-          {/* Circular Social Buttons */}
           <div className="mt-5 flex gap-2.5">
             {[
               { icon: Facebook, label: "Facebook" },
@@ -60,7 +92,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Column 2: Quick Links */}
         <div>
           <p className="mb-4 text-sm font-bold text-white">Quick Links</p>
           <ul className="flex flex-col gap-2.5 text-xs sm:text-sm">
@@ -74,7 +105,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Column 3: Services */}
         <div>
           <p className="mb-4 text-sm font-bold text-white">Services</p>
           <ul className="flex flex-col gap-2.5 text-xs sm:text-sm">
@@ -88,7 +118,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Column 4: Newsletter */}
         <div>
           <p className="mb-4 text-sm font-bold text-white">Newsletter</p>
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
@@ -96,28 +125,42 @@ export default function Footer() {
             insights.
           </p>
           <form
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleNewsletter}
             className="flex overflow-hidden rounded-lg border border-white/15 bg-[#14151B]"
           >
             <input
               type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setStatus("idle");
+              }}
+              required
               placeholder="Your email"
-              className="w-full bg-transparent px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none placeholder:text-slate-500"
+              className="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none placeholder:text-slate-500"
             />
             <button
               type="submit"
-              className="bg-accent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-400 transition-colors cursor-pointer shrink-0 active:scale-95"
+              disabled={status === "loading"}
+              className="bg-accent px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-950 hover:bg-amber-400 transition-colors cursor-pointer shrink-0 active:scale-95 disabled:opacity-70"
             >
-              Join
+              {status === "loading" ? "..." : "Join"}
             </button>
           </form>
+          {message && (
+            <p
+              className={`mt-2 text-xs ${
+                status === "ok" ? "text-emerald-400" : "text-red-400"
+              }`}
+            >
+              {message}
+            </p>
+          )}
         </div>
-
       </div>
 
-      {/* Bottom Legal Bar */}
       <div className="border-t border-white/10 py-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 text-xs text-slate-400 sm:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:px-6 text-xs text-slate-400 sm:flex-row">
           <p>© 2026 BuildCraft Construction. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/" className="transition-colors hover:text-accent">

@@ -3,11 +3,11 @@ import { ArrowRight, Phone } from "lucide-react";
 
 export default function CTA() {
   return (
-    <section className="bg-[#0A0A0C] py-20 sm:py-24 text-white">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-6 sm:px-12 md:flex-row md:items-center">
+    <section className="bg-[#0A0A0C] py-16 sm:py-20 lg:py-24 text-white">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 sm:gap-10 px-4 sm:px-6 lg:px-12 md:flex-row md:items-center">
         
         {/* Left Column: Heading & Description */}
-        <div className="max-w-xl text-left">
+        <div className="max-w-xl text-left w-full">
           {/* Badge */}
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-accent flex items-center gap-2">
             <span>—</span>
@@ -15,7 +15,7 @@ export default function CTA() {
           </p>
 
           {/* Title */}
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight">
             <span className="text-white block">Ready to Build</span>
             <span className="text-accent block mt-1">Something</span>
             <span className="text-accent block">Extraordinary?</span>

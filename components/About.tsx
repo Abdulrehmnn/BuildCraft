@@ -12,48 +12,46 @@ const points = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-white py-20 lg:py-28 overflow-hidden">
+    <section id="about" className="bg-white py-16 sm:py-20 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Image with Floating Badge */}
-          <div className="relative mx-auto lg:mx-0 w-full max-w-lg lg:max-w-none pr-4 pb-20 sm:pr-8 sm:pb-24">
-            <div className="relative h-[360px] sm:h-[440px] w-full overflow-hidden rounded-2xl shadow-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-center">
+          <div className="relative mx-auto lg:mx-0 w-full max-w-lg lg:max-w-none pr-2 sm:pr-8 pb-16 sm:pb-24">
+            <div className="relative h-[280px] xs:h-[320px] sm:h-[440px] w-full overflow-hidden rounded-2xl shadow-xl">
               <Image
-                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1000&auto=format&fit=crop"
+                src="/images/about/planning.jpg"
                 alt="Construction planning"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
                 priority
               />
             </div>
 
-            {/* 25+ Years of Excellence Floating Badge - Shifted further down */}
-            <div className="absolute bottom-0 right-2 sm:right-3 transform translate-y-16 sm:translate-y-22 rounded-2xl bg-accent p-5 sm:p-6 text-black shadow-2xl shadow-amber-500/35 flex flex-col items-center justify-center min-w-[130px] sm:min-w-[140px] text-center z-10">
-              <span className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
+            <div className="absolute bottom-0 right-2 sm:right-3 translate-y-8 sm:translate-y-16 rounded-2xl bg-accent p-4 sm:p-6 text-black shadow-2xl shadow-amber-500/35 flex flex-col items-center justify-center min-w-[110px] sm:min-w-[140px] text-center z-10">
+              <span className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-none">
                 25+
               </span>
-              <span className="mt-1.5 text-xs sm:text-sm font-semibold leading-tight">
+              <span className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm font-semibold leading-tight">
                 Years of
               </span>
-              <span className="text-xs sm:text-sm font-extrabold leading-tight">
+              <span className="text-[11px] sm:text-sm font-extrabold leading-tight">
                 Excellence
               </span>
             </div>
           </div>
 
-          {/* Right Column: Content */}
           <div className="flex flex-col justify-center">
-            <p className="mb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-accent flex items-center gap-2">
+            <p className="mb-3 sm:mb-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-accent flex items-center gap-2">
               <span>—</span>
               <span>About BuildCraft</span>
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-slate-900 leading-[1.1]">
               Building the Future
               <br />
               <span className="text-accent">With Excellence</span>
             </h2>
 
-            <p className="mt-6 text-base text-slate-600 leading-relaxed">
+            <p className="mt-5 sm:mt-6 text-sm sm:text-base text-slate-600 leading-relaxed">
               Since 1999, BuildCraft has been at the forefront of the
               construction industry, delivering premium projects that stand the
               test of time. Our team of expert architects, engineers, and
@@ -61,14 +59,13 @@ export default function About() {
               architectural masterpieces.
             </p>
 
-            <p className="mt-4 text-base text-slate-600 leading-relaxed">
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
               We combine cutting-edge technology with time-tested craftsmanship
               to create spaces that inspire, function beautifully, and exceed
               expectations at every level.
             </p>
 
-            {/* Points Grid */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6">
+            <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6">
               {points.map((point) => (
                 <div key={point} className="flex items-center gap-3">
                   <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-white">
@@ -81,8 +78,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* CTA Button */}
-            <div className="mt-10">
+            <div className="mt-8 sm:mt-10">
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-bold text-black shadow-lg shadow-amber-500/20 transition-all duration-300 hover:bg-accentDark hover:shadow-amber-500/30 hover:-translate-y-0.5"
@@ -97,4 +93,3 @@ export default function About() {
     </section>
   );
 }
-

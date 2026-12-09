@@ -7,6 +7,13 @@ html {
   scroll-padding-top: 88px;
 }
 
+/* Prevent horizontal scroll on small screens */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 /* Custom Scrollbar — dark track, gold thumb */
 ::-webkit-scrollbar {
   width: 8px;

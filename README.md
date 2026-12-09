@@ -1,52 +1,53 @@
-# BuildCraft — Next.js 14 + Tailwind CSS
+# BuildCraft — MERN Stack
 
-Reference site ka clone, Next.js 14 (App Router) aur Tailwind CSS se bana hua.
-Code simple aur readable rakha gaya hai — advanced patterns avoid kiye hain.
+**M**ongoDB + **E**xpress + **R**eact (Next.js) + **N**ode.js construction company site.
 
-## Setup (apne computer par)
+## Setup
+
+### 1. Backend (MongoDB API)
+
+```bash
+cd backend
+npm install
+# Ensure backend/.env has MONGODB_URI
+npm run seed
+npm run dev
+```
+
+API: `http://localhost:5000`
+
+### 2. Frontend (Next.js)
 
 ```bash
 npm install
 npm run dev
 ```
 
-Phir browser mein `http://localhost:3000` khol lein.
+App: `http://localhost:3000`  
+API URL: `.env.local` → `NEXT_PUBLIC_API_URL=http://localhost:5000`
 
 ## Structure
 
 ```
-app/
-  layout.tsx      → root layout, font, metadata
-  page.tsx         → homepage (sab sections yahan combine hote hain)
-  globals.css      → tailwind base styles
-components/
-  Navbar.tsx        → sticky header + mobile menu
-  Hero.tsx          → hero + top stats bar
-  TrustedBy.tsx      → client logos strip
-  About.tsx          → about section
-  Services.tsx        → 6 services grid
-  WhyChooseUs.tsx      → dark "advantage" section
-  Portfolio.tsx         → filterable projects grid (All/Commercial/Residential/Hospitality)
-  StatsBar.tsx           → second dark stats strip
-  Testimonials.tsx        → working carousel (prev/next + dots)
-  Team.tsx                 → team grid with hover social icons
-  CTA.tsx                   → call-to-action strip
-  Contact.tsx                → validated contact form (client-side)
-  Footer.tsx                  → footer + newsletter input
+app/ + components/     → React / Next.js frontend
+public/images/         → Local images
+backend/
+  config/db.js         → MongoDB connection
+  models/              → Contact, Newsletter, Project, Service, Team, Testimonial
+  controllers/         → Request handlers
+  routes/              → /api/*
+  seed/seedData.js     → Seed content into MongoDB
+  server.js
 ```
 
-## Functionality implemented
+## APIs (MongoDB-backed)
 
-- Mobile responsive nav with hamburger menu
-- Portfolio filter buttons (client-side state)
-- Testimonials carousel (next/prev/dot navigation)
-- Contact form with field validation and a success message on submit
-- Hover states, transitions, smooth scroll to sections
-
-## Notes
-
-- Images use Unsplash URLs via `next/image` — replace with your own project
-  photos in each component when you have real assets.
-- The contact form currently only logs to console + shows a success message.
-  To actually send messages, wire `handleSubmit` in `components/Contact.tsx`
-  to an API route or a form service (e.g. Resend, Formspree).
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| POST | `/api/contact` | Save contact → MongoDB |
+| POST | `/api/newsletter` | Save subscriber → MongoDB |
+| GET | `/api/projects` | Projects from DB |
+| GET | `/api/services` | Services from DB |
+| GET | `/api/testimonials` | Testimonials from DB |
+| GET | `/api/team` | Team from DB |
+| GET | `/api/health` | Health + DB status |

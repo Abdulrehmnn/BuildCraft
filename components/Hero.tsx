@@ -88,12 +88,8 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative text-white flex flex-col justify-between overflow-hidden"
-      style={{
-        backgroundColor: "#0B0F17",
-        minHeight: "90vh",
-        paddingTop: "7rem",
-      }}
+      className="relative text-white flex flex-col justify-between overflow-hidden min-h-[88vh] sm:min-h-[90vh] pt-24 sm:pt-28"
+      style={{ backgroundColor: "#0B0F17" }}
     >
       {/* ── Background image ── */}
       <div
@@ -108,22 +104,15 @@ export default function Hero() {
           style={{
             position: "absolute",
             inset: 0,
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1541976590-713941681591?q=80&w=2070&auto=format&fit=crop')",
+            backgroundImage: "url('/images/hero/construction-site.jpg')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
           }}
         />
-        {/* left-to-right dark overlay */}
-        {/* left-to-right dark overlay */}
+        {/* left-to-right dark overlay — stronger on mobile for readability */}
         <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(to right, rgba(11,15,23,0.85) 20%, rgba(11,15,23,0.55) 60%, rgba(11,15,23,0.3) 100%)",
-          }}
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(11,15,23,0.92)_10%,rgba(11,15,23,0.75)_55%,rgba(11,15,23,0.45)_100%)] sm:bg-[linear-gradient(to_right,rgba(11,15,23,0.85)_20%,rgba(11,15,23,0.55)_60%,rgba(11,15,23,0.3)_100%)]"
         />
         {/* top-to-bottom dark overlay */}
         <div
@@ -147,8 +136,7 @@ export default function Hero() {
 
       {/* ── Main content ── */}
       <div
-        className="relative w-full mx-auto max-w-7xl px-6 lg:px-8"
-        style={{ zIndex: 10, paddingBottom: "4rem", paddingTop: "2rem" }}
+        className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 pt-4 sm:pt-8"
       >
         <div style={{ maxWidth: "48rem" }}>
           {/* Badge */}
@@ -206,18 +194,10 @@ export default function Hero() {
           </p>
 
           {/* CTA buttons */}
-          <div
-            className="flex flex-wrap items-center gap-4 animate-fade-slide-up delay-400"
-            style={{ marginTop: "2.5rem" }}
-          >
+          <div className="mt-8 sm:mt-10 flex flex-col xs:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 animate-fade-slide-up delay-400">
             <Link
               href="/contact"
-              className="group flex items-center gap-2 rounded-md font-bold text-black transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[inset_0_0_25px_8px_rgba(0,0,0,0.3),0_8px_20px_-2px_rgba(229,162,46,0.5)] active:scale-95"
-              style={{
-                backgroundColor: "#E5A22E",
-                padding: "14px 28px",
-                fontSize: "1rem",
-              }}
+              className="group flex items-center justify-center gap-2 rounded-md font-bold text-black transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[inset_0_0_25px_8px_rgba(0,0,0,0.3),0_8px_20px_-2px_rgba(229,162,46,0.5)] active:scale-95 bg-[#E5A22E] px-5 py-3.5 sm:px-7 sm:py-3.5 text-sm sm:text-base"
             >
               <span>Start Your Project</span>
               <ArrowRight
@@ -228,13 +208,7 @@ export default function Hero() {
 
             <Link
               href="/projects"
-              className="group flex items-center gap-3 rounded-md font-semibold text-white transition-all duration-300 active:scale-95"
-              style={{
-                border: "1px solid rgba(255,255,255,0.25)",
-                backgroundColor: "rgba(255,255,255,0.05)",
-                padding: "14px 28px",
-                fontSize: "1rem",
-              }}
+              className="group flex items-center justify-center gap-3 rounded-md font-semibold text-white transition-all duration-300 active:scale-95 border border-white/25 bg-white/5 px-5 py-3.5 sm:px-7 sm:py-3.5 text-sm sm:text-base"
             >
               <div
                 className="flex items-center justify-center rounded-full transition-colors group-hover:bg-[#E5A22E] group-hover:text-black"
@@ -264,8 +238,8 @@ export default function Hero() {
           backdropFilter: "blur(8px)",
         }}
       >
-        <div className="mx-auto max-w-7xl px-6 lg:px-8 py-8 lg:py-10">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:gap-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
+          <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4 lg:gap-12">
             {stats.map((s) => (
               <StatItem key={s.label} stat={s} started={statsVisible} />
             ))}

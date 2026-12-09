@@ -68,17 +68,17 @@ function CountUp({
 
 export default function StatsBar() {
   return (
-    <section className="relative bg-[#090A0D] border-y border-white/[0.08] py-16 text-white overflow-hidden">
+    <section className="relative bg-[#090A0D] border-y border-white/[0.08] py-12 sm:py-16 text-white overflow-hidden">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[250px] bg-amber-500/5 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(600px,100vw)] h-[250px] bg-amber-500/5 blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 text-center sm:grid-cols-4 lg:gap-12">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-2 gap-6 sm:gap-8 px-4 sm:px-6 text-center sm:grid-cols-4 lg:gap-12">
         {stats.map((s) => (
           <div key={s.label}>
-            <p className="text-3xl font-bold text-accent sm:text-4xl">
+            <p className="text-2xl sm:text-3xl font-bold text-accent lg:text-4xl">
               <CountUp end={s.numericValue} suffix={s.suffix} />
             </p>
-            <p className="mt-1 text-sm text-gray-400">{s.label}</p>
+            <p className="mt-1 text-xs sm:text-sm text-gray-400">{s.label}</p>
           </div>
         ))}
       </div>

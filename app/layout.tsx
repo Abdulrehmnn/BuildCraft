@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "BuildCraft Construction | Building Excellence",
   description:
     "BuildCraft Construction - Premium construction services for residential, commercial, and industrial projects.",
+  icons: {
+    icon: "/favicon.ico.svg",
+  },
 };
 
 export default function RootLayout({
